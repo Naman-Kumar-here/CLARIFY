@@ -1,0 +1,273 @@
+{% extends "base.html" %}
+
+{% block title %}My-Question|CLARIFY{% endblock  %}
+
+{% block extra_css %}
+    <style>
+
+        /*UNIVERSAL CSS*/
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+        font-family: 'IBM Plex Sans', sans-serif;
+        background-color: #0E1113;
+        color: #D7DADC;
+        }
+
+        .top-navbar{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            background-color: #0E1113;
+            border-bottom: 1px solid #292D30;
+
+            height: 70px;
+            padding: 0 25px;
+            gap: 20px;
+            /*TO PREVENT IT FROM SCROLL*/
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo{
+            color: white;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        /* Right side links */
+
+        .side{
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .side a{
+            text-decoration: none;
+            font-size: 14px;
+            color: #D7DADC;
+        }
+
+        .side a:hover{
+            color: #FF4500;
+        }
+
+        /* HEADER KE ALAWA BAKI KA PAGE */
+
+        .dashboard{
+            display: grid;
+            gap: 16px;
+            padding: 16px;
+            /* LEFT = 220px, RIGHT = REMAINING SPACE */
+            grid-template-columns: 220px minmax(0,1fr) ;
+            /* 100VH - 70PX HEADER HEIGHT */
+            height: calc(100vh - 70px);
+            /*SCROLL AVOID KRNE KE LIYE*/
+            overflow: hidden;
+            min-height: 0;
+
+        }
+        
+        /*THIS WILL BE THE LEFT NAVBAR */
+
+        .left-navbar{
+            display: flex;
+            flex-direction: column;
+
+            background-color: #181A1B;
+            border: 1px solid #292D30;
+            border-radius: 8px;
+
+            gap: 10px;
+            padding: 15px;
+            /*FOR NOT-SCROLLING*/
+            height: 100%;
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        .left-navbar h3{
+            color: #819097;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .sidelink{
+            padding: 11px;
+            color: #D7DADC;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .sidelink:hover{
+            background-color: #292D30;
+            color: white;
+        }
+
+        /*ANSWER SECTION */
+
+        .answer-section{
+            background-color: #181A1B;
+            border: 1px solid #292D30;
+            border-radius: 8px;
+
+            padding: 10px;
+            overflow-y: auto;
+        }
+
+        .answer-card{
+            background-color: #202426;
+            border: 1px solid #34383B;
+            border-radius: 7px;
+            
+            padding: 10px;
+            margin: 0 0 15px 0;
+        }
+
+        .answer-card:hover {
+            background-color: #292D30;
+        }
+
+        .answer-card p{
+            color: #B8BCBF;
+            font-size: 14px;
+
+            line-height: 1.6;
+            margin: 12px 0;
+        }
+
+        .answer-card a{
+            color: #FF6A3D;
+            text-decoration: none;
+
+            margin-right: 12px;
+            font-size: 13px;
+        }
+
+        .answer-actions{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .special-power{
+            display: flex;
+            gap: 15px;
+        }
+
+        /*ANSWER IMAGE*/
+        .question-image{
+            max-width: 100%;
+            max-height: 350px;
+            display: block;
+            margin: 15px 0;
+            border-radius: 7px;
+            object-fit: contain;
+        }
+
+        /*ACCEPTED COLOR*/
+        .answer-card p.solved{
+            color: #4CAF50 ;
+        }
+
+    </style>
+{% endblock  %}
+
+{% block content %}
+
+        <!-- top navigation yaha hoga -->
+    <header class="top-navbar">
+        <!--LOGO-->
+        <div class="logo">
+            CLARIFY
+        </div>
+        <!--Side of top navbar-->
+        <div class="side">
+            <a href="{% url 'create_question' %}">Ask questions</a>
+            <a href="{% url 'profile' username=request.user.username %}">Profile</a>
+        </div>
+    </header>
+
+    <!--Header ke baki ka page ka ka content idhar hoga-->
+    <main class="dashboard">
+
+        <!--left side ka navbar ke liye-->
+        <aside class="left-navbar">
+            <h3>MENU</h3>
+                <a href="{% url dashboard_url %}" class="sidelink">Home</a>
+                <a href="{% url 'my_questions' %}" class="sidelink">My Questions</a>
+                <a href="#" class="sidelink">My Answers</a>
+                <a href="{% url 'create_question' %}" class="sidelink">Ask Questions</a>
+            <hr>
+            <h3>PERSONAL</h3>
+                <a href="{% url 'profile' username=request.user.username %}" class="sidelink">My Profile</a>
+                <a href="{% url 'logout' %}" class="sidelink" onclick="return warning()">Logout</a>
+        </aside>
+
+        <!--Answer Section Will be here -->
+        <div class="answer-section">
+
+            {% for answer in total_answers %}
+                <!--BOX OF EACH ANSWER -->
+                <div class="answer-card">
+                    <h3>
+                        Question:
+                        <a href="{% url 'question_detail' question_id=answer.question.id %}">
+                            {{answer.question.title}}
+                        </a>
+                    </h3>
+
+                    <p>{{answer.ans_text}}</p>
+
+                    {% if answer.img %}
+                        <img src="{{ answer.img.url }}" alt="Answer Image" class="question-image">
+                    {% endif %}
+
+                    {% if answer.is_accepted %}
+                        <p class="solved">Accepted</p>
+                    {% endif %}
+
+                    <div class="answer-actions">
+
+                        {% if question.author == request.user or is_teacher %}
+                            {% if not answer.is_accepted %}
+                                <a href="{% url 'accept_answer' answer_id=answer.id %}">Accept Answer</a>
+                            {% endif %}
+                        {% endif %}
+
+                        <div class="special-power">
+                            {% if answer.author == request.user %}
+                                <a href="{% url 'edit_answer' answer_id=answer.id %}">Edit Answer</a>
+                                <a href="{% url 'delete_answer' answer_id=answer.id %}" onclick="return warn()">Delete Answer</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {%empty%}
+                No Answer Posted Yet.
+            {% endfor %}
+        </div>
+    </main>
+{% endblock  %}
+
+{% block extra_js %}
+    <script>
+        function warn(){
+            return confirm("You Want To Delete This Answer")
+        }
+
+        function warning(){
+            return confirm("You Want To Log-Out ?")
+        }
+    </script>
+{% endblock  %}
+

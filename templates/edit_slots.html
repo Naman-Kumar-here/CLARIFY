@@ -1,0 +1,107 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit-Slot|CLARIFY{% endblock  %}
+
+{% block extra_css %}
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+        font-family: 'IBM Plex Sans', sans-serif;
+        background-color: #0E1113;
+        color: #D7DADC;
+        overflow: hidden;
+        }
+
+        .back-arrow {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+
+        .back-arrow a {
+            color: #D7DADC;
+            font-size: 17px;
+            text-decoration: none;
+        }
+
+        .back-arrow a:hover {
+            color: #FF4500;
+        }
+
+        .main-container{
+            width: 450px;
+            margin: 80px auto;
+            background-color: #181A1B;
+            border: 1px solid #292D30;
+            border-radius: 8px;
+            padding: 25px;
+        }
+
+        .main-container h2{
+            color: white;
+            font-size: 23px;
+            margin-bottom: 25px;
+        }
+
+        .main-container p{
+            margin-bottom: 18px;
+            color: #B8BCBF;
+            font-size: 14px;
+        }
+
+        .main-container label{
+            display: block;
+            margin-bottom: 8px;
+        } 
+
+        .main-container input{
+            width: 100%;
+            padding: 10px;
+            background-color: #252B33;
+            color: white;
+            border: 1px solid #34383B;
+            border-radius: 5px;
+        }
+
+        .main-container button{
+            width: 100%;
+            padding: 11px;
+            background-color: #FF4500;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .main-container button:hover{
+            background-color: #E03D00;
+        }
+
+    </style>
+{% endblock  %}
+
+{% block content %}
+    <div class="back-arrow">
+        <a href="{% url 'my_teacher_slots' %}">← Back To MySlots</a>
+    </div>
+    <div class="main-container">
+        <h2>Update Your Slot</h2>
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{form.as_p}}
+
+            <button type="submit">Update Slot</button>
+        </form>
+    </div>
+{% endblock  %}
+

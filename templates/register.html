@@ -1,0 +1,153 @@
+
+{% extends "base.html" %}
+
+{% block title %}Register|CLARIFY{% endblock  %}
+
+{% block extra_css %}
+    <style>
+        
+        body {
+            background-color: #0E1113;
+            color: #D7DADC;
+            overflow: hidden;
+        }
+
+        .main-container {
+            width: 450px;
+            margin: 15px auto;
+            padding: 20px;
+
+            background-color: #181A1B;
+            border: 1px solid #34383B;
+            border-radius: 10px;
+
+            box-sizing: border-box;
+        }
+
+        .main-container h1 {
+            color: #FF4500;
+            
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .main-container p {
+            color: #92999E;
+
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .main-container label {
+            color: #D7DADC;
+            font-size: 14px;
+
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .main-container input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 12px;
+
+            background-color: #202426;
+            color: #D7DADC;
+            border: 1px solid #34383B;
+            border-radius: 5px;
+            
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .main-container button {
+            width: 100%;
+            padding: 12px;
+            
+            background-color: #FF4500;
+            color: white;
+            
+            border: none;            
+            border-radius: 5px;
+            
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .main-container button:hover {
+            background-color: #E03D00;
+        }
+
+        .main-container a {
+            color: #FF6A3D;
+            text-decoration: none;
+        }
+
+        .main-container a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            background-color: #2A1717;
+            border: 1px solid #FF4500;
+            color: #FF6A3D;
+
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            line-height: 1.3;
+
+            margin-bottom: 12px;
+        }
+
+    </style>
+{% endblock  %}
+
+{% block content %}
+    <div class="main-container">
+
+        <h1>CLARIFY</h1>
+        <p>Create your account to get started.</p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <!-- ERROR MESSAGE -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="error-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <label>Name</label>
+            {{ form.name }}
+
+            <label>Student ID</label>
+            {{ form.username }}
+
+            <label>Email</label>
+            {{ form.email }}
+
+            <label>Contact Number</label>
+            {{ form.contact_no }}
+
+            <label>Password</label>
+            {{ form.password1 }}
+
+            <label>Confirm Password</label>
+            {{ form.password2 }}
+
+            <button type="submit">Create Account</button>
+        </form>
+
+        <p>Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </p>
+
+    </div>
+
+{% endblock  %}

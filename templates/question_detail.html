@@ -1,0 +1,459 @@
+
+
+{% extends "base.html" %}
+
+{% block title %}
+    Question Detail|Clarify
+{% endblock %}
+
+{% block extra_css %}
+    <style>
+
+        /*UNIVERSAL CSS*/
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+        font-family: 'IBM Plex Sans', sans-serif;
+        background-color: #0E1113;
+        color: #D7DADC;
+        }
+
+        .top-navbar{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            background-color: #0E1113;
+            border-bottom: 1px solid #292D30;
+
+            height: 70px;
+            padding: 0 25px;
+            gap: 20px;
+            /*TO PREVENT IT FROM SCROLL*/
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo{
+            color: white;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .top-search{
+            display: flex;
+            align-items: center;
+
+            flex: 1;
+            gap: 8px;
+            max-width: 850px;
+        }
+
+        .top-search input{
+            flex: 1;
+            padding: 10px;
+            min-width: 120px;
+            font-size: 14px;
+
+            background-color: #1A1D1F;
+            color: white;
+            border: 1px solid #34383B;
+            border-radius: 6px;
+        }
+
+        .top-search input:hover{
+            background-color: whitesmoke;
+            color: #0E1113;
+        }
+
+        .top-search select{
+            background-color: #1A1D1F;
+            color: #D7DADC;
+            border: 1px solid #34383B;
+            border-radius: 6px;
+
+            padding: 10px;
+            font-size: 13px;
+        }
+
+        .top-navbar  button{
+            padding: 10px 17px;
+            cursor: pointer;
+
+            background-color: #FF4500;
+            color: white;
+            border: none;
+            border-radius: 6px;
+        }
+
+        /* Right side links */
+
+        .side{
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .side a{
+            text-decoration: none;
+            font-size: 14px;
+            color: #D7DADC;
+        }
+
+        .side a:hover{
+            color: #FF4500;
+        }
+
+        /* HEADER KE ALAWA BAKI KA PAGE */
+
+        .dashboard{
+            display: grid;
+            gap: 16px;
+            padding: 16px;
+            /*this will divide into three section where left side will get 220px and middle section will get 0 to 1 fr and right section will get 300px*/
+            grid-template-columns: 220px minmax(0,1fr) ;
+            /*100VH IS BROWSER FULL LENGTH AND 70PX IS OUR HEADER SO IT WILL GIVE THE REST OF THE HEIGHT TO OUR THREE SECTION VERTICALLY*/
+            /*SCROLL KE LIYE*/
+            height: calc(100vh - 70px);
+            overflow: hidden;
+            min-height: 0;
+
+        }
+        
+        /*THIS WILL BE THE LEFT NAVBAR */
+
+        .left-navbar{
+            display: flex;
+            flex-direction: column;
+
+            background-color: #181A1B;
+            border: 1px solid #292D30;
+            border-radius: 8px;
+
+            gap: 10px;
+            padding: 15px;
+            /*FOR NOT-SCROLLING*/
+            height: 100%;
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        .left-navbar h3{
+            color: #819097;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .sidelink{
+            padding: 11px;
+            color: #D7DADC;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .sidelink:hover{
+            background-color: #292D30;
+            color: white;
+        }
+
+        /*CENTER PART WILL BE HERE */
+
+        .question-detail{
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            /*FOR SCROLLING*/
+            min-height: 0;
+            overflow-y: auto;
+        }
+
+        .question-card{
+            background-color: #181A1B;
+            border: 1px solid #292D30;
+            border-radius: 8px;
+
+            padding: 20px;
+        }
+
+        .question-card h2{
+            color: #FFFFFF;
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .question-card p{
+            color: #B8BCBF;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .question-card a{
+            color: #FF6A3D;
+            text-decoration: none;
+        }
+
+        .question-card a:hover{
+            text-decoration: underline;
+        }
+
+        /*QUESTION IMAGE*/
+        .question-image{
+            max-width: 100%;
+            max-height: 350px;
+            display: block;
+            margin: 15px 0;
+            border-radius: 7px;
+            object-fit: contain;
+        }
+
+        .question-actions{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        /*ANSWER SECTION */
+
+        .answer-section{
+            background-color: #181A1B;
+            border: 1px solid #292D30;
+            border-radius: 8px;
+
+            padding: 20px;
+        }
+
+        .answer-card{
+            background-color: #202426;
+            border: 1px solid #34383B;
+            border-radius: 7px;
+            
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .answer-card p{
+            color: #B8BCBF;
+            font-size: 14px;
+
+            line-height: 1.6;
+            margin: 12px 0;
+        }
+
+        .answer-card a{
+            color: #FF6A3D;
+            text-decoration: none;
+
+            margin-right: 12px;
+            font-size: 13px;
+        }
+
+        .answer-actions{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .special-power{
+            display: flex;
+            gap: 15px;
+        }
+
+        /*WRITE ANSWER SECTION*/
+
+        .answer-form{
+            background-color: #181A1B;
+            border: 1px solid #292D30;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .answer-form p{
+            margin: 15px 0 ;
+        }
+
+        .answer-form input,
+        .answer-form textarea{
+            background-color: #202426;
+            color: #D7DADC;
+            border: 1px solid #34383B;
+            border-radius: 6px;
+            font-family: inherit;
+
+            width: 100%;
+            padding: 12px;
+        }
+
+        .answer-form button{
+            background-color: #FF4500;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+
+            padding: 10px 18px;
+        }
+
+        .answer-form button:hover{
+            background-color: whitesmoke;
+            color: #0E1113;
+        }
+    </style>
+{% endblock  %}
+
+{% block content %}
+    <!-- top navigation yaha hoga -->
+    <header class="top-navbar">
+        <!--LOGO-->
+        <div class="logo">
+            CLARIFY
+        </div>
+        <!--Side of top navbar-->
+        <div class="side">
+            <a href="{% url 'create_question' %}">Ask questions</a>
+            <a href="{% url 'profile' username=request.user.username %}">Profile</a>
+        </div>
+    </header>
+
+<!--Header ke baki ka page ka ka content idhar hoga-->
+    <main class="dashboard">
+
+        <!--left side ka navbar ke liye-->
+
+        <aside class="left-navbar">
+            <h3>MENU</h3>
+                <a href="{% url dashboard_url %}" class="sidelink">Home</a>
+                <a href="{% url 'my_questions' %}" class="sidelink">My Questions</a>
+                <a href="{% url 'my_answers' %}" class="sidelink">My Answers</a>
+                <a href="{% url 'create_question' %}" class="sidelink">Ask Questions</a>
+            <hr>
+            <h3>PERSONAL</h3>
+                <a href="{% url 'profile' username=request.user.username %}" class="sidelink">My Profile</a>
+                <a href="{% url 'logout' %}" class="sidelink" onclick="return warning()">Logout</a>
+        </aside>
+
+        <!--Center Part Will Be Here -->
+        <section class="question-detail">
+
+            <!--BOX OF QUESTION CARD-->
+            <div class="question-card">
+                {% if question.is_solved %}
+                    <p>Solved</p>
+                {%else%}
+                    <p>Unsolved</p>
+                {% endif %}
+                
+                <h2>{{question.title}}</h2>
+
+                <p>Subject: {{question.subject.sub_name}}</p>
+
+                <p>{{question.desc}}</p>
+
+                {% if question.img %}
+                    <img src="{{question.img.url}}" alt="question image" class="question-image">
+                {% endif %}
+
+                <p>
+                    Posted By: 
+                    <a href="{% url 'profile' username=question.author.username %}">
+                        {{question.author.username}}
+                    </a>
+                </p>
+
+                {% if question.author == request.user %}
+                    <div class="question-actions">
+                        <a href="{% url 'edit_question' question_id=question.id %}">Edit Question</a>
+                        <a href="{% url 'delete_question' question_id=question.id %}" onclick="return warn_user()">Delete Question</a>
+                    </div>
+                {% endif %}
+
+            </div>
+
+            <!-- ANSWER SECTION HERE-->
+            <div class="answer-section">
+                <h2>Answers: ({{question.answers.count}})</h2>
+
+                {% for answer in question.answers.all %}
+                    <!--BOX OF EACH ANSWER -->
+                    <div class="answer-card">
+                        <h3>
+                            Answer By:
+                            <a href="{% url 'profile' username=answer.author.username %}">
+                                {{answer.author.username}}
+                            </a>
+                        </h3>
+
+                        <p>{{answer.ans_text}}</p>
+
+                        {% if answer.img %}
+                            <img src="{{ answer.img.url }}" alt="Answer Image" class="question-image">
+                        {% endif %}
+
+                        {% if answer.is_accepted %}
+                            <p>Accepted</p>
+                        {% endif %}
+
+                        <div class="answer-actions">
+
+                            {% if answer.author != request.user %}
+                                {% if is_teacher or answer.question.author == request.user %}
+                                    {% if not answer.is_accepted %}
+                                        <!-- Accept Answer button -->
+                                    {% endif %}
+                                {% endif %}
+                            {% endif %}
+                            <div class="special-power">
+                                {% if answer.author == request.user %}
+                                    <a href="{% url 'edit_answer' answer_id=answer.id %}">Edit Answer</a>
+                                    <a href="{% url 'delete_answer' answer_id=answer.id %}" onclick="return answer_warn()">Delete Answer</a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                {%empty%}
+                    <p>No answers yet. Be the first to answer!</p>
+                {% endfor %}
+            </div>
+            
+            <!-- Write Answer Form-->
+
+            <div class="answer-form">
+                <h2>Write Your Answer: </h2>
+
+                <form method="POST" enctype="multipart/form-data">
+
+                    {% csrf_token %}
+
+                    {{form.as_p}}
+
+                    <button type="submit">POST</button>
+
+                </form>
+            </div>
+
+        </section>
+    </main>
+
+{% endblock  %}
+
+{% block extra_js %}
+    <script>
+        function warning(){
+            return confirm("Are You Sure You Want To Logout")
+        }
+        function warn_user(){
+            return confirm("It Will Delete The Question")
+        }
+        function answer_warn(){
+            return confirm("You Sure Want To Delete The Answer ??")
+        }
+    </script>
+{% endblock  %}

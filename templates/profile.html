@@ -1,0 +1,392 @@
+
+{% extends "base.html" %}
+
+{% block title %}Profile|CLARIFY{% endblock  %}
+
+{% block extra_css %}
+    <style>
+        /*UNIVERSAL CSS*/
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+        font-family: 'IBM Plex Sans', sans-serif;
+        background-color: #0E1113;
+        color: #D7DADC;
+        }
+
+        .top-navbar{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            background-color: #0E1113;
+            border-bottom: 1px solid #292D30;
+
+            height: 70px;
+            padding: 0 25px;
+            gap: 20px;
+            /*TO PREVENT IT FROM SCROLL*/
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo{
+            color: white;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        /* Right side links */
+
+        .side{
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .side a{
+            text-decoration: none;
+            font-size: 14px;
+            color: #D7DADC;
+        }
+
+        .side a:hover{
+            color: #FF4500;
+        }
+
+        /* HEADER KE ALAWA BAKI KA PAGE */
+
+        .dashboard{
+            display: grid;
+            gap: 16px;
+            padding: 16px;
+            /* LEFT = 220px, RIGHT = REMAINING SPACE */
+            grid-template-columns: 220px minmax(0,1fr) ;
+            /* 100VH - 70PX HEADER HEIGHT */
+            height: calc(100vh - 70px);
+            /*SCROLL AVOID KRNE KE LIYE*/
+            overflow: hidden;
+            min-height: 0;
+
+        }
+        
+        /*THIS WILL BE THE LEFT NAVBAR */
+
+        .left-navbar{
+            display: flex;
+            flex-direction: column;
+
+            background-color: #181A1B;
+            border: 1px solid #292D30;
+            border-radius: 8px;
+
+            gap: 10px;
+            padding: 15px;
+            /*FOR NOT-SCROLLING*/
+            height: 100%;
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        .left-navbar h3{
+            color: #819097;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .sidelink{
+            padding: 11px;
+            color: #D7DADC;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .sidelink:hover{
+            background-color: #292D30;
+            color: white;
+        }
+
+        /*MAIN PROFILE CONTAINER*/
+
+        .main-container{
+            background-color: #181A1B;
+            border: 1px solid #292D30;
+            border-radius: 8px;
+
+            padding: 25px;
+
+            height: 100%;
+            overflow-y: auto;
+            /*MIN HEIGHT IS ADDED TO PREVENT ANY PROBLEM IN SCROLLING*/
+            min-height: 0;
+        }
+
+        /* PROFILE INFORMATION */
+
+        .profile-info {
+            background-color: #202426;
+            border: 1px solid #34383B;
+            border-radius: 8px;
+
+            padding: 22px;
+            margin-bottom: 16px;
+        }
+
+        .profile-heading{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .edit-button{
+            background-color: #FF4500;
+            color: white;
+            text-decoration: none;
+
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .edit-button:hover{
+            background-color: #E03D00;
+        }
+
+        .profile-info h2 {
+            color: #FFFFFF;
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .profile-info p {
+            color: #92999E;
+            font-size: 14px;
+        }
+    
+
+        /* PROFILE STATISTICS LAYOUT */
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        /* STREAK SECTION */
+
+        .streak-section {
+            background-color: #202426;
+            border: 1px solid #34383B;
+            border-radius: 8px;
+
+            padding: 20px;
+        }
+
+        /* ANSWER STATISTICS */
+
+        .statistics {
+            background-color: #202426;
+            border: 1px solid #34383B;
+            border-radius: 8px;
+
+            padding: 20px;
+        }
+
+        /* COMMON HEADING AND PARAGRAPH */
+
+        .streak-section h3,
+        .statistics h3 {
+            color: #FFFFFF;
+            font-size: 17px;
+            margin-bottom: 15px;
+        }
+
+        .streak-section p,
+        .statistics p {
+            color: #B8BCBF;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        /* MY QUESTIONS SECTION */
+
+        .my-questions {
+            background-color: #202426;
+            border: 1px solid #34383B;
+            border-radius: 8px;
+
+            padding: 20px;
+        }
+
+        /* INDIVIDUAL QUESTION CARD */
+
+        .question-card {
+            position: relative;
+
+            background-color: #181A1B;
+            border: 1px solid #34383B;
+            border-radius: 7px;
+
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .question-card h4 {
+            color: #FFFFFF;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        /* QUESTION DETAILS */
+
+        .question-details {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+
+            font-size: 13px;
+            color: #92999E;
+        }
+
+        /* SOLVED STATUS */
+
+        .solved {
+            color: #4CAF50;
+        }
+
+        /* UNSOLVED STATUS */
+
+        .unsolved {
+            color: #FF6A3D;
+        }
+
+        /* CLICKABLE CARD */
+
+        .question-link {
+            position: absolute;
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 100%;
+        }
+
+        .question-card:hover {
+            background-color: #292D30;
+            border-color: #FF6A3D;
+        }
+
+    </style>
+{% endblock  %}
+
+{% block content %}
+
+            <!-- top navigation yaha hoga -->
+    <header class="top-navbar">
+        <!--LOGO-->
+        <div class="logo">
+            CLARIFY
+        </div>
+        <!--Side of top navbar-->
+        <div class="side">
+            <a href="{% url 'create_question' %}">Ask questions</a>
+            <a href="{% url 'profile' username=request.user.username %}">Profile</a>
+        </div>
+    </header>
+
+    <!--Header ke baki ka page ka ka content idhar hoga-->
+    <main class="dashboard">
+
+        <!--left side ka navbar ke liye-->
+        <aside class="left-navbar">
+            <h3>MENU</h3>
+                <a href="{% url dashboard_url %}" class="sidelink">Home</a>
+                <a href="{% url 'my_questions' %}" class="sidelink">My Questions</a>
+                <a href="{% url 'my_answers' %}" class="sidelink">My Answers</a>
+                <a href="{% url 'create_question' %}" class="sidelink">Ask Questions</a>
+            <hr>
+            <h3>PERSONAL</h3>
+                <a href="{% url 'profile' username=request.user.username %}" class="sidelink">My Profile</a>
+                <a href="{% url 'logout' %}" class="sidelink" onclick="return warning()">Logout</a>
+        </aside>
+
+        <div class="main-container">
+
+            <!--NAME AND USERNAME SECTION -->
+            <section class="profile-info">
+                <div class="profile-heading">
+                    <div>
+                        <h2>Name: {{profile_user.first_name}}</h2>
+                        <p>Username: @{{profile_user.username}}</p>
+                    </div>
+
+                    {% if request.user == profile_user %}
+                        <a href="{% url 'edit_profile' %}" class="edit-button">Edit Profile</a>
+                    {% endif %}
+                </div>
+            </section>
+
+            <div class="profile-stats">
+                <!--STREAK INFORMATION BOX -->
+                <section class="streak-section">
+                    <h3>Streak Information</h3>
+                    <p>Current Streak: {{profile.current_streak}}</p>
+                    <h4>Longest streak: {{profile.longest_streak}}</h4>
+                </section>
+
+                <!--ANSWER SECTION BOX -->
+                <section class="statistics">
+                    <h3>My Answers: </h3>
+                    <p>Total Answer Given: {{total_answer}}</p>
+                    <h4>Total Answer Accepted: {{total_accepted_answer}}</h4>
+                </section>
+            </div>
+
+            <!-- MY QUESTIONS -->
+            <section class="my-questions">
+                <h3>My Questions</h3>
+                {% for question in user_questions %}
+                    <div class="question-card">
+
+                        <h4>{{ question.title }}</h4>
+
+                        <div class="question-details">
+
+                            <span>{{ question.topic }}</span>
+
+                            {% if question.is_solved %}
+                                <span class="solved">Solved</span>
+                            {% else %}
+                                <span class="unsolved">Unsolved</span>
+                            {% endif %}
+
+                            <span>{{ question.answers.count }} Answers</span>
+                        </div>
+                        <a href="{% url 'question_detail' question.id %}"
+                        class="question-link">
+                        </a>
+
+                    </div>
+                {%empty%}
+                    <p>Question Not Posted Yet.</p>
+                {% endfor %}
+            </section>
+        </div>
+    </main>
+
+{% endblock  %}
+
+{% block extra_js %}
+    <script>
+        function warning(){
+            return confirm("You Want To Logout ??")
+        }
+    </script>
+{% endblock  %}

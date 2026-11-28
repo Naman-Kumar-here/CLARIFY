@@ -1,0 +1,17 @@
+# Secrets
+.env
+.env.*
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+.venv/
+
+# Local database
+db.sqlite3
+
+# User uploaded media
+media/

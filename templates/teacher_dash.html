@@ -1,0 +1,450 @@
+
+{% extends "base.html" %}
+
+{% block title %}Teacher Dashboard|CLARIFY{% endblock  %}
+
+{% block extra_css %}
+    <style>
+                *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body{
+        font-family: 'IBM Plex Sans', sans-serif;
+        background-color: #0E1113;
+        color: #D7DADC;
+        overflow: hidden;
+        }
+
+        /* UPPER PART [UPPER[TOP] NAVBAR] */
+
+        .top-navbar{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            background-color: #0E1113;
+            border-bottom: 1px solid #292D30;
+
+            height: 70px;
+            padding: 0 25px;
+            gap: 20px;
+            /*TO FIX THE POSITION WHILE SCROLL*/
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo{
+            color: white;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        /* SEARCH SECTION */
+
+        .top-search{
+            display: flex;
+            align-items: center;
+
+            flex: 1;
+            gap: 8px;
+            max-width: 850px;
+        }
+
+        .top-search input{
+            flex: 1;
+            padding: 10px;
+            min-width: 120px;
+            font-size: 14px;
+
+            background-color: #1A1D1F;
+            color: white;
+            border: 1px solid #34383B;
+            border-radius: 6px;
+        }
+
+        .top-search input:hover{
+            background-color: whitesmoke;
+            color: black;
+        }
+
+        .top-search select {
+            background-color: #1A1D1F;
+            color: #D7DADC;
+            border: 1px solid #34383B;
+            border-radius: 6px;
+
+            padding: 10px;
+            font-size: 13px;
+        }
+
+        .top-search button{
+            padding: 10px 17px;
+            cursor: pointer;
+
+            background-color: #FF4500;
+            color: white;
+            border: none;
+            border-radius: 6px;
+        }
+
+        /* Right side links */
+
+        .side{
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .side a{
+            text-decoration: none;
+            font-size: 14px;
+            color: #D7DADC;
+        }
+
+        .side a:hover{
+            color: #FF4500;
+        }
+        
+        /* HEADER KE ALAWA BAKI KA PAGE */
+
+        .dashboard{
+            display: grid;
+            gap: 16px;
+            padding: 16px;
+            /*this will divide into three section where left side will get 220px and middle section will get 0 to 1 fr and right section will get 300px*/
+            grid-template-columns: 220px minmax(0,1fr) 250px;
+            /*100VH IS BROWSER FULL LENGTH AND 70PX IS OUR HEADER SO IT WILL GIVE THE REST OF THE HEIGHT TO OUR THREE SECTION VERTICALLY*/
+            /*SCROLL KE LIYE*/
+            height: calc(100vh - 70px);
+            overflow: hidden;
+        }
+        
+        /*THIS WILL BE THE LEFT NAVBAR */
+
+        .left-navbar{
+            display: flex;
+            flex-direction: column;
+
+            background-color: #181A1B;
+            border: 1px solid #292D30;
+            border-radius: 8px;
+
+            gap: 10px;
+            padding: 15px;
+            /*FOR NOT-SCROLLING*/
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .left-navbar h3{
+            color: #819097;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .sidelink{
+        padding: 11px;
+        color: #D7DADC;
+        text-decoration: none;
+        border-radius: 6px;
+        }
+
+        .sidelink:hover{
+            background-color: #292D30;
+            color: white;
+        }
+
+        /* CENTER QUESTIONS SECTION */
+
+        .question-page {
+            padding: 15px;
+
+            background-color: #181A1B;
+            border: 1px solid #292D30;
+            border-radius: 8px;
+
+            min-height: 0;
+            overflow-y: auto;
+        }
+
+        /* EACH QUESTION CARD */
+        .question-card {
+            position: relative;
+
+            background-color: #202426;
+            border: 1px solid #34383B;
+            border-radius: 8px;
+
+            padding: 18px;
+            margin-bottom: 12px;
+        }
+
+        .question-card:hover {
+            background-color: #292D30;
+            color: white;
+        }
+
+        /* QUESTION TOPIC AND SUBJECT */
+
+        .question-info {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 14px;
+
+            color: #FF6A3D;
+            font-size: 13px;
+        }
+
+        /*SOLVED */
+        .solved{
+            color: #4CAF50;
+        }
+
+        /*UNSOLVED*/
+        .unsolved{
+            color: #e83d0a;
+        }
+
+        /* QUESTION TITLE */
+
+        .question-card h3 {
+            color: #FFFFFF;
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        /* QUESTION DESCRIPTION */
+
+        .question-card p {
+            color: #B8BCBF;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* QUESTION IMAGE CONTAINER */
+
+        .image-box1 {
+            width: 100%;
+            max-height: 350px;
+            margin: 15px 0;
+
+            overflow: hidden;
+            border-radius: 7px;
+            background-color: #0E1113;
+        }
+
+        /* ACTUAL QUESTION IMAGE */
+
+        .image-box2 {
+            display: block;
+            width: 100%;
+            max-height: 350px;
+            object-fit: contain;
+        }
+
+        /* CLICKABLE QUESTION CARD */
+
+        .question-detail-link {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+
+        /* RIGHT SIDE TEACHER INFORMATION */
+
+        .right-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+
+            min-height: 0;
+            overflow-y: auto;
+        }
+
+        .user-info {
+            padding: 15px;
+
+            background-color: #181A1B;
+            border: 1px solid #292D30;
+            border-radius: 8px;
+        }
+
+        .user-info h3 {
+            color: #FFFFFF;
+            font-size: 18px;
+            
+            margin-bottom: 15px;
+        }
+
+        .user-info p {
+            color: #B8BCBF;
+            font-size: 14px;
+
+            margin-bottom: 12px;
+        }
+
+        /* STREAK SECTION */
+
+        .streak-box {
+            padding: 15px;
+
+            background-color: #181A1B;
+            border: 1px solid #292D30;
+            border-radius: 8px;
+        }
+
+        .streak-box h3 {
+            color: #FFFFFF;
+            font-size: 16px;
+
+            margin-bottom: 8px;
+        }
+
+        .streak-box p {
+            color: #FF6A3D;
+            font-size: 14px;
+
+            margin-bottom: 15px;
+        }
+
+    </style>
+{% endblock  %}
+
+{% block content %}
+
+<!-- top navigation yaha hoga -->
+    <header class="top-navbar">
+        <!--LOGO-->
+        <div class="logo">
+            CLARIFY
+        </div>
+        <!--Search in top navbar-->
+        <form method="GET" class="top-search">
+            <input type="text" placeholder="Search Questions..." name="search">
+
+            <button type="submit">Search</button>
+            
+            <!--SELECT SUBJECT-->
+            <select name="subject">
+                <option value="">All Subject</option>
+                {% for subject in subjects %}
+                    <option value="{{subject.id}}">{{subject.sub_name}}</option>
+                {% endfor %}
+            </select>
+
+            <!--SOLVED AND UNSOLVED FILTER-->
+            <select name="status">
+                <option value="">All Questions</option>
+                <option value="solved">Solved</option>
+                <option value="unsolved">Unsolved</option>
+            </select>
+
+            <!--SORTING FILTER-->
+            <select name="sort">
+                <option value="newest">Newest</option>
+                <option value="oldest">Oldest</option>
+            </select>
+        </form>
+        <!--Side of top navbar-->
+        <div class="side">
+            <a href="{% url 'create_question' %}">Ask questions</a>
+            <a href="{% url 'profile' username=request.user.username %}">Profile</a>
+        </div>
+    </header>
+
+<!--Header ke baki ka page ka ka content idhar hoga-->
+    <main class="dashboard">
+
+        <!--left side ka navbar ke liye-->
+
+        <aside class="left-navbar">
+            <h3>MENU</h3>
+                <a href="{% url 'teacher_dashboard' %}" class="sidelink">Home</a>
+                <a href="{% url 'my_questions' %}" class="sidelink">My Questions</a>
+                <a href="{% url 'my_answers' %}" class="sidelink">My Answers</a>
+                <a href="{% url 'create_question' %}" class="sidelink">Ask Questions</a>
+                <a href="{% url 'create_teacher_slot' %}" class="sidelink">Create Slot</a>
+                <a href="{% url 'my_teacher_slots' %}" class="sidelink">My Slot</a>
+            <hr>
+            <h3>PERSONAL</h3>
+                <a href="{% url 'profile' username=request.user.username %}" class="sidelink">My Profile</a>
+                <a href="{% url 'logout' %}" class="sidelink" onclick="return warning()">Logout</a>
+        </aside>
+   
+        {% comment %} ALL QUESTIONS IN THE DASHBOARD  {% endcomment %}
+        <section class="question-page">
+
+            {% for question in questions %}
+
+                <div class="question-card">
+
+                    <div class="question-info">
+                        <span>{{question.topic}}</span>
+                        <span>{{question.subject}}</span>
+                        {% if question.is_solved %}
+                            <span class="solved">Solved</span>
+                        {%else%}
+                            <span class="unsolved">Unsolved</span>
+                        {% endif %}
+                    </div>
+
+                    <h3>{{question.title}}</h3>
+                    <p>{{question.desc}}</p>
+
+
+                    <!--IMAGE-->
+                    {% if question.img %}
+                        <div class="image-box1">
+                            <img src="{{question.img.url}}" class="image-box2">
+                        </div>
+                    {% endif %}
+
+                    <a href="{% url 'question_detail' question.id %}"
+                        class="question-detail-link">
+                    </a>
+                </div>
+            {%empty%}
+                <p>No Questions Available.</p>
+            {% endfor %}
+        </section>
+
+        <!--Right side Box-->
+        <aside class="right-info">
+
+            <div class="user-info">
+                <p>Answers Posted: {{answers_posted}}</p>
+                <p>Unsolved Questions: {{questions_left}}</p>
+                <p>Questions Posted: {{questions_posted}}</p>
+            </div>
+
+            <div class="streak-box">
+                <div class="current">
+                    <h3>Current Streak</h3>
+                    <p>{{current_streak}} Days</p>
+                </div>
+                <div class="largest">
+                    <h3>Longest Streak</h3>
+                    <p>{{longest_streak}} Days</p>
+                </div>
+            </div>
+        </aside>
+    </main>
+{% endblock  %}
+
+
+{% block extra_js %}
+    <script>
+        function warning(){
+            return confirm("You Want To Logout ?")
+        }
+    </script>
+{% endblock  %}

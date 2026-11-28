@@ -1,0 +1,115 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+    Create-Question|CLARIFY
+{% endblock  %}
+
+{% block extra_css %}
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            background-color: #303840;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .back-arrow {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+
+        .back-arrow a {
+            color: #D7DADC;
+            font-size: 17px;
+            text-decoration: none;
+        }
+
+        .back-arrow a:hover {
+            color: #FF4500;
+        }
+
+        .create-question{
+            background-color: #181A1B;
+            border: 1px solid #292D30;
+            border-radius: 10px;
+            
+            width: 600px;
+            margin: 20px auto;
+            padding: 25px;
+        }
+
+        .create-question h1{
+            color: #D7DADC;
+            font-size: 26px;
+            
+            margin-bottom: 8px;
+        }
+
+        .create-question p{
+            color: #92999E;
+            font-size: 14px;
+            
+            margin-bottom: 25px;
+        }
+
+        .create-question input,
+        .create-question select,
+        .create-question textarea {
+            background-color: #252B33;
+            color: #D7DADC;
+            border: 1px solid #34383B;
+            border-radius: 5px;
+            padding: 10px;
+        }
+        
+        .create-question button{
+            background-color: #FF4500;
+            color: white;
+            border: none;
+            border-radius: 5px;
+
+            cursor: pointer;
+            font-size: 15px;
+            width: 100%;
+            padding: 12px;
+        }
+
+        .create-question button:hover{
+            background-color: #E03D00;
+        }
+    
+    </style>
+{% endblock  %}
+
+{% block content %}
+
+    <div class="back-arrow">
+        <a href="{% url dashboard_url %}">← Back To Dashboard</a>
+    </div>
+    <div class="create-question">
+
+        <h1>CLARIFY</h1>
+        
+        <p>Share your doubt with the CLARIFY community.</p>
+        
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <!-- IT WILL CALL LABEL + INPUT IN PARAGRAH -->
+            {{form.as_p}}
+
+            <button type="submit">Ask Question</button>
+        </form>
+    </div>
+
+{% endblock  %}
+

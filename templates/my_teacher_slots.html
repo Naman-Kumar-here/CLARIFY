@@ -1,0 +1,301 @@
+
+{% extends "base.html" %}
+
+{% block title %}My-Slots|CLARIFY{% endblock title %}
+
+{% block extra_css %}
+    <style>
+        /*UNIVERSAL CSS*/
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+        font-family: 'IBM Plex Sans', sans-serif;
+        background-color: #0E1113;
+        color: #D7DADC;
+        }
+
+        .top-navbar{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            background-color: #0E1113;
+            border-bottom: 1px solid #292D30;
+
+            height: 70px;
+            padding: 0 25px;
+            gap: 20px;
+            /*TO PREVENT IT FROM SCROLL*/
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo{
+            color: white;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .top-search{
+            display: flex;
+            align-items: center;
+
+            flex: 1;
+            gap: 8px;
+            max-width: 850px;
+        }
+
+        .top-search input{
+            flex: 1;
+            padding: 10px;
+            min-width: 120px;
+            font-size: 14px;
+
+            background-color: #1A1D1F;
+            color: white;
+            border: 1px solid #34383B;
+            border-radius: 6px;
+        }
+
+        .top-search input:hover{
+            background-color: whitesmoke;
+            color: #0E1113;
+        }
+
+        .top-search select{
+            background-color: #1A1D1F;
+            color: #D7DADC;
+            border: 1px solid #34383B;
+            border-radius: 6px;
+
+            padding: 10px;
+            font-size: 13px;
+        }
+
+        .top-navbar  button{
+            padding: 10px 17px;
+            cursor: pointer;
+
+            background-color: #FF4500;
+            color: white;
+            border: none;
+            border-radius: 6px;
+        }
+
+        /* Right side links */
+
+        .side{
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .side a{
+            text-decoration: none;
+            font-size: 14px;
+            color: #D7DADC;
+        }
+
+        .side a:hover{
+            color: #FF4500;
+        }
+
+        /* HEADER KE ALAWA BAKI KA PAGE */
+
+        .dashboard{
+            display: grid;
+            gap: 16px;
+            padding: 16px;
+            /*this will divide into three section where left side will get 220px and middle section will get 0 to 1 fr and right section will get 300px*/
+            grid-template-columns: 220px minmax(0,1fr) ;
+            /*100VH IS BROWSER FULL LENGTH AND 70PX IS OUR HEADER SO IT WILL GIVE THE REST OF THE HEIGHT TO OUR THREE SECTION VERTICALLY*/
+            /*SCROLL KE LIYE*/
+            height: calc(100vh - 70px);
+            overflow: hidden;
+            min-height: 0;
+
+        }
+        
+        /*THIS WILL BE THE LEFT NAVBAR */
+
+        .left-navbar{
+            display: flex;
+            flex-direction: column;
+
+            background-color: #181A1B;
+            border: 1px solid #292D30;
+            border-radius: 8px;
+
+            gap: 10px;
+            padding: 15px;
+            /*FOR NOT-SCROLLING*/
+            height: 100%;
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        .left-navbar h3{
+            color: #819097;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .sidelink{
+            padding: 11px;
+            color: #D7DADC;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .sidelink:hover{
+            background-color: #292D30;
+            color: white;
+        }
+
+        /*NEW CONTENT OF THIS PAGE*/
+        .main-container{
+            background-color: #181A1B;
+            border: 1px solid #292D30;
+            border-radius: 8px;
+
+            padding: 20px;
+            min-height: 0;
+            overflow-y: auto;
+        }
+
+        .main-container h2{
+            color: #FFFFFF;
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        .each-box{
+            background-color: #202426;
+            border: 1px solid #34383B;
+            border-radius: 8px;
+
+            padding: 18px;
+            margin-bottom: 15px;
+        }
+
+        .each-box p{
+            color: #B8BCBF;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .slot-actions{
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            justify-content: space-between;
+        }
+
+        .slot-actions form{
+            margin: 0;
+        }
+
+        .slot-actions a{
+            color: #FF6A3D;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .slot-actions a:hover{
+            text-decoration: underline;
+        }
+
+        .slot-actions button{
+            background-color: #FF4500;
+            color: white;
+            border: none;
+            border-radius: 5px;
+
+            padding: 8px 15px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .slot-actions button:hover{
+            background-color: #E03D00;
+        }
+
+
+    </style>
+{% endblock  %}
+
+{% block content %}
+    <!-- top navigation yaha hoga -->
+    <header class="top-navbar">
+        <!--LOGO-->
+        <div class="logo">
+            CLARIFY
+        </div>
+        <!--Side of top navbar-->
+        <div class="side">
+            <a href="{% url 'create_question' %}">Ask questions</a>
+            <a href="{% url 'profile' username=request.user.username %}">Profile</a>
+        </div>
+    </header>
+
+    <!--Header ke baki ka page ka ka content idhar hoga-->
+    <main class="dashboard">
+
+        <!--left side ka navbar ke liye-->
+
+        <aside class="left-navbar">
+            <h3>MENU</h3>
+                <a href="{% url 'teacher_dashboard' %}" class="sidelink">Home</a>
+                <a href="{% url 'my_questions' %}" class="sidelink">My Questions</a>
+                <a href="{% url 'my_answers' %}" class="sidelink">My Answers</a>
+                <a href="{% url 'create_question' %}" class="sidelink">Ask Questions</a>
+                <a href="{% url 'create_teacher_slot' %}" class="sidelink">Create Slot</a>
+                <a href="{% url 'my_teacher_slots' %}" class="sidelink">My Slot</a>
+            <hr>
+            <h3>PERSONAL</h3>
+                <a href="{% url 'profile' username=request.user.username %}" class="sidelink">My Profile</a>
+                <a href="{% url 'logout' %}" class="sidelink" onclick="return warning()">Logout</a>
+        </aside>
+        
+        <!--MIDDLE SECTION-->
+
+        <div class="main-container">
+            <h2>My Slots</h2>
+            {% for slot in slots %}
+                <div class="each-box">
+                    <p>Date: {{slot.date}}</p>
+                    <p>Duration: {{slot.start_time}} - {{slot.end_time}}</p>
+                    <p>Cabin: {{slot.cabin}}</p>
+                    
+                    <div class="slot-actions">
+                        <a href="{% url 'edit_slots' slot.id %}">Edit</a>
+                        <form method = "POST" action="{% url 'delete_slots' slot.id%}">
+                            {% csrf_token %}
+
+                            <button type="submit" onclick="return warn()">Delete </button>
+                        </form>
+                    </div>
+                </div>
+            {%empty%}
+                <p>You haven't created any availability slots yet</p>
+            {% endfor %}
+        </div>
+    </main>
+{% endblock  %}
+
+{% block extra_js %}
+    <script>
+        function warn(){
+            return confirm("Are you sure you want to delete this slot?")
+        }
+        function warning(){
+            return confirm("You Want To Logout ??")
+        }
+    </script>
+{% endblock  %}

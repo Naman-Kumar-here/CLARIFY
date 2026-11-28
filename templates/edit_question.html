@@ -1,0 +1,138 @@
+
+
+{% extends "base.html" %}
+
+{% block title %}Edit Question|CLARIFY{% endblock  %}
+
+{% block extra_css %}
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+
+        }
+
+        body{
+            background-color: #303840;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .back-arrow {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+
+        .back-arrow a {
+            color: #D7DADC;
+            font-size: 17px;
+            text-decoration: none;
+        }
+
+        .back-arrow a:hover {
+            color: #FF4500;
+        }
+
+        .main-container{
+            background-color: #181A1B;
+            border: 1px solid #292D30;
+            border-radius: 10px;
+            
+            width: 600px;
+            margin: 20px auto;
+            padding: 25px;
+            box-sizing: border-box;
+        }
+
+        .main-container h1{
+            color: #D7DADC;
+            font-size: 26px;
+            
+            margin-bottom: 8px;
+        }
+
+        .main-container form p{
+            color: #92999E;
+            font-size: 14px;
+            
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .main-container form a{
+            text-decoration: none;
+            color: white;
+        }
+
+        .main-container input,
+        .main-container select,
+        .main-container textarea {
+            background-color: #252B33;
+            color: #D7DADC;
+            border: 1px solid #34383B;
+            border-radius: 5px;
+
+            padding: 10px;
+        }
+
+        .main-container input[type="checkbox"]{
+            margin: 0 5px 0 10px;
+        }
+
+        .main-container input[type="file"]{
+            margin-top: 8px;
+            padding: 10px;
+        }
+
+
+        .main-container button{
+            background-color: #FF4500;
+            color: white;
+            border: none;
+            border-radius: 5px;
+
+            cursor: pointer;
+            font-size: 15px;
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+        }
+
+        .main-container button:hover{
+            background-color: #E03D00;
+        }
+
+
+
+
+    </style>
+
+{% endblock  %}
+
+{% block content %}
+    <!--ARROW PART WILL BE HERE -->
+    <div class="back-arrow">
+        <a href="{% url dashboard_url %}">← Back To Dashboard</a>
+    </div>
+    <!--REST EDIT FORM WILL BE HERE-->
+    <div class="main-container">
+        <h1>Edit Question</h1>
+        <form method="POST" enctype="multipart/form-data">
+        
+            {% csrf_token %}
+
+
+            <!-- IT WILL CALL LABEL + INPUT IN PARAGRAH -->
+            {{form.as_p}}
+
+            <button type="submit">Save Changes</button>
+
+        </form>
+
+
+    </div>
+{% endblock  %}
+
+

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        {% block title%} Clarify{% endblock %}
+    </title>
+
+    <!-- Google Font: IBM Plex Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!--Child Template Ke Additional CSS-->
+    {% block extra_css%}
+    {%endblock%}
+
+</head>
+<body>
+
+    <!--Main Content Of Every Page-->
+    {%block content %}
+    {%endblock%}
+
+    <!--Additional Javascript Of Every Page -->
+    {%block extra_js%}
+    {%endblock%}
+    
+</body>
+</html>
+

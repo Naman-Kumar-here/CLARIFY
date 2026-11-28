@@ -1,0 +1,112 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit-Profile|CLARIFY{% endblock  %}
+
+{% block extra_css %}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #303840;
+            height: 100vh;
+            overflow-y: auto;
+            font-family: 'IBM Plex Sans', sans-serif;
+        }
+
+        .back-arrow {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+
+        .back-arrow a {
+            color: #D7DADC;
+            font-size: 17px;
+            text-decoration: none;
+        }
+
+        .back-arrow a:hover {
+            color: #FF4500;
+        }
+
+        .main-container {
+            background-color: #181A1B;
+            border: 1px solid #292D30;
+            border-radius: 10px;
+
+            width: 500px;
+            margin: 100px auto;
+            padding: 25px;
+        }
+
+        .main-container h2 {
+            color: #D7DADC;
+            font-size: 25px;
+            margin-bottom: 25px;
+        }
+
+        .main-container p {
+            color: #92999E;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .main-container label {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .main-container input {
+            background-color: #252B33;
+            color: #D7DADC;
+            border: 1px solid #34383B;
+            border-radius: 5px;
+            padding: 10px;
+            width: 100%;
+        }
+
+        .main-container button {
+            background-color: #FF4500;
+            color: white;
+            border: none;
+            border-radius: 5px;
+
+            cursor: pointer;
+            font-size: 15px;
+            width: 100%;
+            padding: 12px;
+        }
+
+        .main-container button:hover {
+            background-color: #E03D00;
+        }
+
+    </style>
+{% endblock  %}
+
+{% block content %}
+
+    <!-- BACK ARROW -->
+    <div class="back-arrow">
+        <a href="{% url 'profile' username=request.user.username %}">← Back To Dashboard</a>
+    </div>
+
+    <div class="main-container">
+
+        <h2>Edit Profile</h2>
+
+        <form method="POST">
+            
+            {% csrf_token %}
+
+            {{form.as_p}}
+
+            <button type="submit">Save Changes</button>
+        </form>
+    </div>
+{% endblock  %}
